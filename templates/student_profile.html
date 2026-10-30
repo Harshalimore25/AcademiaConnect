@@ -1,0 +1,70 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile - AcademiaConnect</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="auth-page">
+
+    <div class="auth-container">
+
+        <h2>My Student Profile</h2>
+
+        <p>Welcome, {{ request.user.first_name }}</p>
+
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+        {% if request.user.studentprofile.resume %}
+    <p>
+        <a href="{{ request.user.studentprofile.resume.url }}" target="_blank" rel="noopener">
+            View Uploaded Resume
+        </a>
+    </p>
+{% endif %}
+            {% csrf_token %}
+
+            {% for field in form %}
+                <div class="form-group">
+                    <label>{{ field.label }}</label>
+                    {{ field }}
+
+                    {% for error in field.errors %}
+                        <p class="error">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+            {% if form.non_field_errors %}
+    <p style="color:red;">{{ form.non_field_errors }}</p>
+{% endif %}
+
+{% for field in form %}
+    {% for error in field.errors %}
+        <p style="color:red;">
+            {{ field.label }}: {{ error }}
+        </p>
+    {% endfor %}
+{% endfor %}
+
+            <button type="submit" class="auth-btn">
+                Save Profile
+            </button>
+        </form>
+
+        <p>
+            <a href="{% url 'student_dashboard' %}">
+                Back to Dashboard
+            </a>
+        </p>
+
+    </div>
+
+</body>
+</html>

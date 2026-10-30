@@ -1,0 +1,365 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f8ff;
+    color: #1e293b;
+}
+
+/* Navbar */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    background: white;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    gap: 20px;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #2457c5;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #334155;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.nav-links a:hover {
+    color: #2457c5;
+}
+
+.nav-links .login-btn {
+    background: #2457c5;
+    color: white;
+    padding: 11px 23px;
+    border-radius: 7px;
+}
+
+.nav-links .login-btn:hover {
+    background: #173e96;
+    color: white;
+}
+
+/* Hero */
+
+.hero {
+    min-height: 480px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 80px 20px;
+    background: linear-gradient(135deg, #e8f0ff, #dceaff);
+}
+
+.hero-content {
+    max-width: 850px;
+}
+
+.tagline {
+    color: #2457c5;
+    font-weight: bold;
+    letter-spacing: 1px;
+    font-size: 14px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-size: 48px;
+    color: #142d60;
+    line-height: 1.25;
+    margin: 22px 0;
+}
+
+.hero h1 span {
+    color: #2457c5;
+}
+
+.hero p {
+    font-size: 18px;
+    color: #475569;
+    line-height: 1.8;
+    margin-bottom: 32px;
+}
+
+.primary-btn {
+    display: inline-block;
+    background: #2457c5;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.primary-btn:hover {
+    background: #173e96;
+}
+
+/* Sections */
+
+.section {
+    padding: 75px 8%;
+    text-align: center;
+}
+
+.section h2 {
+    font-size: 32px;
+    color: #142d60;
+    margin-bottom: 20px;
+}
+
+.section-description {
+    max-width: 750px;
+    margin: 0 auto;
+    color: #64748b;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* Features */
+
+.features {
+    background: #eef4ff;
+}
+
+.card-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.feature-card {
+    background: white;
+    padding: 35px 25px;
+    width: 320px;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+    transition: transform 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+}
+
+.card-icon {
+    font-size: 38px;
+    margin-bottom: 18px;
+}
+
+.feature-card h3 {
+    color: #173e96;
+    margin-bottom: 15px;
+}
+
+.feature-card p {
+    color: #64748b;
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+/* Login Section */
+
+.login-section {
+    background: #e8f0ff;
+}
+
+/* Footer */
+
+footer {
+    background: #142d60;
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+footer h3 {
+    margin-bottom: 12px;
+}
+
+footer p {
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 850px) {
+    .navbar {
+        flex-direction: column;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .card-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .feature-card {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .section {
+        padding: 55px 6%;
+    }
+}
+
+
+/* Student Registration and Login */
+
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 15px;
+    background: linear-gradient(135deg, #e8f0ff, #cddfff);
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 450px;
+    background: white;
+    padding: 35px;
+    border-radius: 14px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+}
+
+.auth-container h2 {
+    color: #142d60;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.auth-container > p {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 22px;
+}
+
+.form-group {
+    margin-bottom: 17px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #2457c5;
+}
+
+.auth-btn {
+    width: 100%;
+    background: #2457c5;
+    color: white;
+    padding: 13px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.auth-btn:hover {
+    background: #173e96;
+}
+
+.auth-container a {
+    color: #2457c5;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.error {
+    display: block;
+    color: #dc2626;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.message {
+    color: #2457c5;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+/* Student Dashboard */
+
+.dashboard-page {
+    padding: 60px 20px;
+    background: #eef4ff;
+    min-height: 100vh;
+}
+
+.dashboard-box {
+    background: white;
+    max-width: 800px;
+    margin: auto;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+}
+
+.dashboard-box h1 {
+    color: #142d60;
+    margin-bottom: 25px;
+}
+
+.dashboard-box h2 {
+    margin-bottom: 20px;
+}
+
+.dashboard-box p {
+    margin-bottom: 15px;
+}
+
+.dashboard-box .primary-btn {
+    margin-top: 20px;
+}

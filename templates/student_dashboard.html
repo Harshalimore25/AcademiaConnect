@@ -1,0 +1,45 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="dashboard-page">
+
+    <div class="dashboard-box">
+
+        <h1>Student Dashboard</h1>
+
+        <h2>
+            Welcome, {{ request.user.first_name }}!
+        </h2>
+
+        <p>
+            Username: {{ request.user.username }}
+        </p>
+
+        <p>
+            Email: {{ request.user.email }}
+        </p>
+
+        <p>
+            College: {{ request.user.studentprofile.college }}
+        </p>
+        <a href="{% url 'student_profile' %}" class="auth-btn">
+    Edit My Profile
+</a>
+
+        <a href="{% url 'student_logout' %}"
+           class="primary-btn">
+            Logout
+        </a>
+        
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,122 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AcademiaConnect | Home</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="/" class="logo">🎓 AcademiaConnect</a>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="#about">About</a>
+            <a href="#opportunities">Opportunities</a>
+            <a href="#features">Features</a>
+            <a href="#contact">Contact</a>
+            <a href="{% url 'student_register' %}">Student Register</a>
+<a href="{% url 'student_login' %}" class="login-btn">Student Login</a>
+<a href="#features">Dashboard</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="tagline">
+                Bridging Education and Industry
+            </span>
+
+            <h1>Connecting Students with
+                <span>Career Opportunities</span>
+            </h1>
+
+            <p>
+                A smart platform connecting students,
+                colleges and companies for internships,
+                placements and skill development.
+            </p>
+
+            <a href="#opportunities" class="primary-btn">
+                Explore Opportunities →
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <h2>About Our Platform</h2>
+        <p class="section-description">
+            AcademiaConnect bridges the gap between
+            academic education and industry requirements.
+            Our platform helps students discover career
+            opportunities and companies find skilled talent.
+        </p>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section features">
+        <h2>Who Can Use Our Platform?</h2>
+
+        <div class="card-container">
+            <div class="feature-card">
+                <div class="card-icon">🎓</div>
+                <h3>For Students</h3>
+                <p>
+                    Build your profile, showcase skills,
+                    find internships and apply for jobs.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="card-icon">🏢</div>
+                <h3>For Companies</h3>
+                <p>
+                    Post internships, discover talent
+                    and manage job applications.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="card-icon">🏫</div>
+                <h3>For Colleges</h3>
+                <p>
+                    Monitor student skills, manage
+                    placement activities and track progress.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Opportunities Section -->
+    <section id="opportunities" class="section">
+        <h2>Explore Career Opportunities</h2>
+        <p class="section-description">
+            Find internships, jobs and opportunities
+            to develop your professional skills.
+        </p>
+    </section>
+
+    <!-- Login Section -->
+    <section id="login" class="section login-section">
+        <h2>Join AcademiaConnect</h2>
+        <p class="section-description">
+            Student and Company login will be available soon.
+        </p>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <h3>AcademiaConnect</h3>
+        <p>Connecting Education with Industry</p>
+        <p>© 2026 AcademiaConnect. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
