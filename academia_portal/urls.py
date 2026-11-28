@@ -59,6 +59,7 @@ urlpatterns = [
     views.company_profile_edit,
     name='company_profile_edit'
 ),
+path('company/internship/create/', views.internship_create, name='internship_create'),
 ]
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

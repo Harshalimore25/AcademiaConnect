@@ -7,7 +7,8 @@ from django.db import transaction
 
 from django.db import transaction
 from .forms import StudentRegistrationForm, StudentProfileForm, CompanyRegistrationForm,CompanyProfileForm
-from .models import StudentProfile, CompanyProfile
+from .models import StudentProfile, CompanyProfile, Internship
+from .forms import StudentRegistrationForm, StudentProfileForm, CompanyRegistrationForm, CompanyProfileForm, InternshipForm
 
 def company_register(request):
     if request.method == 'POST':
@@ -231,4 +232,28 @@ def company_profile_edit(request):
         'company_profile_edit.html',
         {'form': form, 'company': company}
     )
+@login_required(login_url='company_login')
+def internship_create(request):
+
+    if not hasattr(request.user, 'companyprofile'):
+        messages.error(request, 'Company access only.')
+        return redirect('company_login')
+
+    company = request.user.companyprofile
+
+    if request.method == 'POST':
+        form = InternshipForm(request.POST, request.FILES)
+
+        if form.is_valid():
+            internship = form.save(commit=False)
+            internship.company = company
+            internship.save()
+
+            messages.success(request, 'Internship posted successfully!')
+            return redirect('company_dashboard')
+
+    else:
+        form = InternshipForm()
+
+    return render(request, 'internship_create.html', {'form': form})
 
