@@ -5,7 +5,7 @@ from django.contrib.auth.models import User
 from .models import StudentProfile
 from django.core.exceptions import ValidationError
 from django.core.validators import FileExtensionValidator
-from .models import StudentProfile, CompanyProfile
+from .models import StudentProfile, CompanyProfile, Internship
 
 
 class StudentRegistrationForm(UserCreationForm):
@@ -131,6 +131,42 @@ class CompanyProfileForm(forms.ModelForm):
                 'placeholder': 'Enter company location'
             }),
         }
+
+class InternshipForm(forms.ModelForm):
+    class Meta:
+        model = Internship
+        fields = [
+            'title',
+            'description',
+            'required_skills',
+            'location',
+            'duration',
+            'stipend',
+            'image',
+        ]
+
+        widgets = {
+            'title': forms.TextInput(attrs={
+                'placeholder': 'Enter internship title'
+            }),
+            'description': forms.Textarea(attrs={
+                'placeholder': 'Describe the internship',
+                'rows': 5
+            }),
+            'required_skills': forms.TextInput(attrs={
+                'placeholder': 'Python, Django, HTML, CSS'
+            }),
+            'location': forms.TextInput(attrs={
+                'placeholder': 'Enter internship location'
+            }),
+            'duration': forms.TextInput(attrs={
+                'placeholder': 'e.g. 3 Months'
+            }),
+            'stipend': forms.TextInput(attrs={
+                'placeholder': 'e.g. ₹5000 per month'
+            }),
+        }
+
 
 
 

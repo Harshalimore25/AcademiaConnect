@@ -44,6 +44,30 @@ class CompanyProfile(models.Model):
     def __str__(self):
         return self.company_name
     
+class Internship(models.Model):
+    company = models.ForeignKey(
+        CompanyProfile,
+        on_delete=models.CASCADE,
+        related_name='internships'
+    )
+
+    title = models.CharField(max_length=150)
+    description = models.TextField()
+    required_skills = models.CharField(max_length=250)
+    location = models.CharField(max_length=150)
+    duration = models.CharField(max_length=100)
+    stipend = models.CharField(max_length=100, blank=True)
+    image = models.ImageField(
+        upload_to='internship_images/',
+        blank=True,
+        null=True
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.title
+
+    
     
 
 
