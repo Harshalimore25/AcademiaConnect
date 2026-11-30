@@ -60,6 +60,11 @@ urlpatterns = [
     name='company_profile_edit'
 ),
 path('company/internship/create/', views.internship_create, name='internship_create'),
+path(
+    'internship/apply/<int:internship_id>/',
+    views.apply_internship,
+    name='apply_internship'
+),
 ]
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
