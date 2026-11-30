@@ -1,4 +1,4 @@
-
+from django.shortcuts import get_object_or_404
 from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
@@ -7,7 +7,7 @@ from django.db import transaction
 
 from django.db import transaction
 from .forms import StudentRegistrationForm, StudentProfileForm, CompanyRegistrationForm,CompanyProfileForm
-from .models import StudentProfile, CompanyProfile, Internship
+from .models import StudentProfile, CompanyProfile, Internship, InternshipApplication
 from .forms import StudentRegistrationForm, StudentProfileForm, CompanyRegistrationForm, CompanyProfileForm, InternshipForm
 
 def company_register(request):
@@ -267,4 +267,32 @@ def internship_create(request):
         form = InternshipForm()
 
     return render(request, 'internship_create.html', {'form': form})
+
+@login_required(login_url='student_login')
+def apply_internship(request, internship_id):
+
+    if not hasattr(request.user, 'studentprofile'):
+        return redirect('student_login')
+
+    if request.method == 'POST':
+
+        internship = get_object_or_404(
+            Internship,
+            id=internship_id
+        )
+
+        student = request.user.studentprofile
+
+        application, created = InternshipApplication.objects.get_or_create(
+            student=student,
+            internship=internship
+        )
+
+        if created:
+            messages.success(request, 'Application submitted successfully!')
+        else:
+            messages.warning(request, 'You have already applied for this internship.')
+
+    return redirect('student_dashboard')
+
 

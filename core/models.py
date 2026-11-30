@@ -66,6 +66,31 @@ class Internship(models.Model):
 
     def __str__(self):
         return self.title
+    
+class InternshipApplication(models.Model):
+
+    student = models.ForeignKey(
+        StudentProfile,
+        on_delete=models.CASCADE,
+        related_name='applications'
+    )
+
+    internship = models.ForeignKey(
+        Internship,
+        on_delete=models.CASCADE,
+        related_name='applications'
+    )
+
+    applied_at = models.DateTimeField(auto_now_add=True)
+
+    status = models.CharField(
+        max_length=30,
+        default='Pending'
+    )
+
+    def __str__(self):
+        return f"{self.student.user.username} - {self.internship.title}"
+
 
     
     
