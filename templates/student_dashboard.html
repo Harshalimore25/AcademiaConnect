@@ -1,13 +1,61 @@
 
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Dashboard</title>
+    <title>Student Dashboard | AcademiaConnect</title>
+
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        .internship-section {
+            margin-top: 35px;
+            text-align: left;
+        }
+
+        .internship-card {
+            background: white;
+            padding: 22px;
+            margin: 18px 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+        }
+
+        .internship-card h3 {
+            color: #294b91;
+            margin-top: 0;
+        }
+
+        .internship-card p {
+            line-height: 1.6;
+        }
+
+        .internship-image {
+            width: 100%;
+            max-width: 250px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 12px;
+        }
+
+        .available {
+            color: #16834b;
+            font-weight: bold;
+        }
+
+        .no-internship {
+            color: #777;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+        }
+    </style>
 </head>
+
 <body class="dashboard-page">
 
     <div class="dashboard-box">
@@ -18,28 +66,82 @@
             Welcome, {{ request.user.first_name }}!
         </h2>
 
-        <p>
-            Username: {{ request.user.username }}
-        </p>
+        <p>Username: {{ request.user.username }}</p>
 
-        <p>
-            Email: {{ request.user.email }}
-        </p>
+        <p>Email: {{ request.user.email }}</p>
 
-        <p>
-            College: {{ request.user.studentprofile.college }}
-        </p>
+        <p>College: {{ request.user.studentprofile.college }}</p>
+
         <a href="{% url 'student_profile' %}" class="auth-btn">
-    Edit My Profile
-</a>
+            Edit My Profile
+        </a>
 
-        <a href="{% url 'student_logout' %}"
-           class="primary-btn">
+        <a href="{% url 'student_logout' %}" class="primary-btn">
             Logout
         </a>
-        
+
+        <div class="internship-section">
+
+            <h2>Available Internships</h2>
+
+            <p>Explore internship opportunities posted by companies.</p>
+
+            {% for internship in internships %}
+
+                <div class="internship-card">
+
+                    {% if internship.image %}
+                        <img src="{{ internship.image.url }}"
+                             class="internship-image"
+                             alt="Internship Image">
+                    {% endif %}
+
+                    <h3>{{ internship.title }}</h3>
+
+                    <p>{{ internship.description }}</p>
+
+                    <p>
+                        <strong>Required Skills:</strong>
+                        {{ internship.required_skills }}
+                    </p>
+
+                    <p>
+                        <strong>Location:</strong>
+                        {{ internship.location }}
+                    </p>
+
+                    <p>
+                        <strong>Duration:</strong>
+                        {{ internship.duration }}
+                    </p>
+
+                    <p>
+                        <strong>Stipend:</strong>
+                        {{ internship.stipend|default:"Not specified" }}
+                    </p>
+
+                    <p class="available">● Available</p>
+
+                    <p>
+                        <strong>Company:</strong>
+                        {{ internship.company.company_name }}
+                    </p>
+
+                </div>
+
+            {% empty %}
+
+                <div class="no-internship">
+                    No internships available right now.
+                    Please check again later.
+                </div>
+
+            {% endfor %}
+
+        </div>
 
     </div>
 
 </body>
 </html>
+

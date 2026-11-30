@@ -138,16 +138,23 @@ def student_login(request):
     return render(request, 'student_login.html')
 
 
+
 @login_required(login_url='student_login')
 def student_dashboard(request):
 
     if not hasattr(request.user, 'studentprofile'):
         return redirect('home')
 
+    internships = Internship.objects.all().order_by('-created_at')
+
     return render(
         request,
-        'student_dashboard.html'
+        'student_dashboard.html',
+        {
+            'internships': internships
+        }
     )
+
 
 
 def student_logout(request):
