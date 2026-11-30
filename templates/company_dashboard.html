@@ -250,10 +250,10 @@
 
         <section class="cards">
             <div class="card">
-                <div class="icon">💼</div>
-                <p>Total Internships</p>
-                <h2>0</h2>
-            </div>
+    <div class="icon">💼</div>
+    <p>Total Internships</p>
+    <h2>{{ total_internships }}</h2>
+</div>
 
             <div class="card">
                 <div class="icon">📋</div>
@@ -261,11 +261,7 @@
                 <h2>0</h2>
             </div>
 
-            <div class="card">
-                <div class="icon">🎓</div>
-                <p>Selected Students</p>
-                <h2>0</h2>
-            </div>
+            
         </section>
 
         <section class="panel" id="company-profile">
@@ -309,7 +305,55 @@
             </div>
         </section>
 
-        <section class="panel" id="internships">
+        
+<section class="panel" id="internships">
+
+    <h2>Internship Management</h2>
+
+    <p class="notice">
+        Create and manage internship opportunities for students.
+    </p>
+
+    <a href="{% url 'internship_create' %}" class="primary-btn">
+        + Post New Internship
+    </a>
+
+    <hr style="margin:25px 0; border:0; border-top:1px solid #eee;">
+
+    <h3>Your Posted Internships</h3>
+
+    {% for internship in internships %}
+
+        <div style="padding:18px; margin-top:15px; border:1px solid #e5e9f2; border-radius:12px;">
+
+            <h3>{{ internship.title }}</h3>
+
+            <p>{{ internship.description }}</p>
+
+            <p><strong>Skills:</strong> {{ internship.required_skills }}</p>
+
+            <p><strong>Location:</strong> {{ internship.location }}</p>
+
+            <p><strong>Duration:</strong> {{ internship.duration }}</p>
+
+            <p><strong>Stipend:</strong> {{ internship.stipend|default:"Not specified" }}</p>
+
+            {% if internship.image %}
+                <img src="{{ internship.image.url }}"
+                     alt="Internship Image"
+                     style="width:180px; border-radius:10px;">
+            {% endif %}
+
+        </div>
+
+    {% empty %}
+
+        <p class="notice">No internships posted yet. Click the button above to post your first internship.</p>
+
+    {% endfor %}
+
+</section>
+
     <h2>Internship Management</h2>
 
     <p class="notice">

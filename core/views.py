@@ -163,6 +163,7 @@ def company_logout(request):
     return redirect('company_login')
 
 
+
 @login_required(login_url='company_login')
 def company_dashboard(request):
     if not hasattr(request.user, 'companyprofile'):
@@ -171,11 +172,14 @@ def company_dashboard(request):
 
     company = request.user.companyprofile
 
-    return render(
-        request,
-        'company_dashboard.html',
-        {'company': company}
-    )
+    internships = Internship.objects.filter(company=company).order_by('-created_at')
+
+    return render(request, 'company_dashboard.html', {
+        'company': company,
+        'internships': internships,
+        'total_internships': internships.count()
+    })
+
 
 
 def company_login(request):
